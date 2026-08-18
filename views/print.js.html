@@ -1,0 +1,58 @@
+<script>
+/* ================================
+     PRINT OPTIMIZATION
+=================================*/
+let originalParents = new Map();
+
+function rearrangeForPrint() {
+  const printHeader = document.getElementById('print-header');
+  const printContent = document.getElementById('print-content');
+
+  printHeader.innerHTML = '';
+  printContent.innerHTML = '';
+  originalParents.clear();
+
+  const sections = ['.section-header', '.section-contact', '.section-profile', '.section-skills', '.section-applied', '.section-education', '.section-experience', '.section-achievement'];
+
+  sections.forEach(selector => {
+    const el = document.querySelector(selector);
+    if (!el) return;
+
+    originalParents.set(el, {
+      parent: el.parentNode,
+      next: el.nextSibling
+    });
+
+    if (selector === '.section-header') {
+      printHeader.appendChild(el);
+    } else {
+      printContent.appendChild(el);
+    }
+  });
+
+  document.querySelector('.cv-container > .row')?.style.setProperty('display', 'none', 'important');
+  document.getElementById('print-flow').style.display = 'block';
+}
+
+function restoreLayout() {
+  originalParents.forEach((info, el) => {
+    if (!info.parent) return;
+
+    if (info.next) {
+      info.parent.insertBefore(el, info.next);
+    } else {
+      info.parent.appendChild(el);
+    }
+  });
+
+  originalParents.clear();
+  document.getElementById('print-header').innerHTML = '';
+  document.getElementById('print-content').innerHTML = '';
+  document.getElementById('print-flow').style.display = 'none';
+  document.querySelector('.cv-container > .row')?.style.removeProperty('display');
+}
+
+/* Event Listeners for Browser Print */
+window.addEventListener('beforeprint', rearrangeForPrint);
+window.addEventListener('afterprint', restoreLayout);
+</script>
