@@ -1,0 +1,120 @@
+<script>
+var labels = {
+  id: {
+    contact: 'Kontak',
+    education: 'Riwayat Pendidikan',
+    skills: 'Keahlian',
+    applied_skills: 'Applied Skills',
+    profile: 'Profil Singkat',
+    experience: 'Pengalaman Pekerjaan',
+    achievements: 'Prestasi 5 Tahun Terakhir'
+  },
+  en: {
+    contact: 'Contact',
+    education: 'Education',
+    skills: 'Skills',
+    applied_skills: 'Applied Skills',
+    profile: 'Profile Summary',
+    experience: 'Work Experience',
+    achievements: 'Achievements (Last 5 Years)'
+  }
+};
+
+var data_cv_multilang = {
+  id: {
+    photo: 'https://placehold.co/400x400?text=Photo',
+    name: 'Joko Lorem Ipsum',
+    headline: 'Senior Developer | Automation Architect | Data Science Enthusiast',
+    phone: '+62 8xx-xxxx-xxxx',
+    email: 'joko.dummy@example.com',
+    address: 'Jl. Lorem Ipsum No. 123, Dolor Sit Amet, Consectetur, 61452',
+    portofolio: 'https://sites.google.com/view/jokolorem',
+    linkedin: 'https://linkedin.com/in/username',
+    summary: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
+    skills: {
+      advanced: ['Full-stack Development', 'Cloud Computing', 'Data Analytics', 'Agile Methodology'],
+      intermediate: ['UX Design', 'System Architecture', 'DevOps', 'Cyber Security'],
+      basic: ['Drafting', 'Vector Graphics', 'Office Suite']
+    },
+    applied_skills: [
+      { name: 'Optimization & Digitalization', score: 95, desc: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.' },
+      { name: 'Automation Tools', score: 92, desc: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip.' }
+    ],
+    experience: [
+      {
+        num: 1,
+        position: 'Senior Engineer',
+        company: 'Global Tech Solutions',
+        year: '2021 – Sekarang',
+        bullets: [
+          'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+          'Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+          'Ut enim ad minim veniam, quis nostrud exercitation.'
+        ]
+      },
+      {
+        num: 0,
+        position: 'Junior Developer',
+        company: 'Startup Digital Inc.',
+        year: '2018 – 2021',
+        desc: 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.'
+      }
+    ],
+    achievements: [
+      {
+        year: 2025,
+        list: [{ name: 'Innovation Award', action: 'Created automated reporting system.', benefit: 'Reduced manual effort by 80%.' }]
+      }
+    ],
+    education: [
+      { school: 'Universitas Lorem Ipsum', major: 'Teknik Informatika', year: '2014 – 2018', detail: 'IPK: 3.85/4.00' }
+    ]
+  },
+  en: {
+    photo: 'https://placehold.co/400x400?text=Photo',
+    name: 'John Doe Lorem',
+    headline: 'Senior Developer | Automation Architect | Data Science Enthusiast',
+    phone: '+62 8xx-xxxx-xxxx',
+    email: 'john.dummy@example.com',
+    address: 'Lorem Ipsum St. No 123, Dolor Sit Amet, 61452',
+    portofolio: 'https://sites.google.com/view/johndoe',
+    linkedin: 'https://linkedin.com/in/username',
+    summary: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.',
+    skills: {
+      advanced: ['Full-stack Development', 'Cloud Computing', 'Data Analytics', 'Agile Methodology'],
+      intermediate: ['UX Design', 'System Architecture', 'DevOps', 'Cyber Security'],
+      basic: ['Drafting', 'Vector Graphics', 'Office Suite']
+    },
+    applied_skills: [
+      { name: 'Optimization & Digitalization', score: 95, desc: 'Designing digital workflows and system integrations to improve efficiency.' }
+    ],
+    experience: [
+      {
+        num: 1,
+        position: 'Senior Engineer',
+        company: 'Global Tech Solutions',
+        year: '2021 – Present',
+        bullets: ['Led development of automation tools.', 'Managed data verification systems.']
+      }
+    ],
+    achievements: [
+      {
+        year: 2025,
+        list: [{ name: 'Innovation Award', action: 'Created automated reporting system.', benefit: 'Reduced manual effort by 80%.' }]
+      }
+    ],
+    education: [
+      { school: 'Lorem Ipsum University', major: 'Computer Science', year: '2014 – 2018', detail: 'GPA: 3.85/4.00' }
+    ]
+  }
+};
+
+var currentLang = 'id';
+
+function switchLang(lang) {
+  currentLang = lang;
+  $('.lang-switcher button').removeClass('active');
+  $(`#btn-${lang}`).addClass('active');
+  renderCV();
+}
+</script>
