@@ -1,0 +1,116 @@
+<script>
+/* ================================
+     RENDERING ENGINE
+=================================*/
+function renderCV() {
+  const data = data_cv_multilang[currentLang];
+  const lbl = labels[currentLang];
+
+  // Update Title & Labels
+  document.title = `Curriculum Vitae (${currentLang.toUpperCase()}) - ${data.name}`;
+  $('#lbl-contact').text(lbl.contact);
+  $('#lbl-education').text(lbl.education);
+  $('#lbl-skills').text(lbl.skills);
+  $('#lbl-applied-skills').text(lbl.applied_skills);
+  $('#lbl-profile').text(lbl.profile);
+  $('#lbl-experience').text(lbl.experience);
+  $('#lbl-achievements').text(lbl.achievements);
+
+  // Clear containers
+  $('#cvEducation, #cvSkills, #cvAppliedSkills, #cvExperience, #cvAchievements').empty();
+
+  // Basic Info
+  $('#profilePhoto').attr('src', data.photo);
+  $('#cvName').text(data.name);
+  $('#cvHeadline').text(data.headline);
+  $('#cvPhone').text(data.phone);
+  $('#cvEmail').text(data.email);
+  $('#cvAddress').text(data.address);
+  $('#cvPortofolio').text(data.portofolio);
+  $('#cvLinkedin').text(data.linkedin);
+  $('#cvSummary').text(data.summary);
+
+  // Render Skill Categories
+  const skillGroups = {
+    Advanced: data.skills.advanced,
+    Intermediate: data.skills.intermediate,
+    Basic: data.skills.basic
+  };
+
+  Object.keys(skillGroups).forEach((category) => {
+    if (skillGroups[category] && skillGroups[category].length > 0) {
+      $('#cvSkills').append(`
+          <div class="col-6 remove-bottom">
+              <div class="skill-category ${category == 'Basic' ? 'remove-bottom' : ''}">
+                  <div class="skill-title">${category}</div>
+                  <ul class="skill-list">
+                      ${skillGroups[category].map(skill => `<li class="skill-item"><i class="fa-solid fa-circle-check"></i> ${skill}</li>`).join('')}
+                  </ul>
+              </div>
+          </div>
+        `);
+    }
+  });
+
+  // Applied Skills
+  data.applied_skills.forEach(s => {
+    $('#cvAppliedSkills').append(`
+        <div class="applied-skill-box">
+          <div class="applied-skill-left">
+            <p class="applied-skill-name">${s.name}</p>
+            <p class="applied-skill-desc">${s.desc}</p>
+          </div>
+          <div class="applied-skill-score">${s.score}</div>
+        </div>
+      `);
+  });
+
+  // Render Experience
+  data.experience.sort((a, b) => b.num - a.num);
+  data.experience.forEach(exp => {
+    let detailHTML = exp.bullets ? `<ul class="exp-bullets">${exp.bullets.map(i => `<li>${i}</li>`).join('')}</ul>` : `<div class="exp-desc">${exp.desc}</div>`;
+
+    $('#cvExperience').append(`
+        <div class="exp-item ${exp.style ? exp.style : ''}">
+            <div class="exp-position">${exp.position}</div>
+            <div class="exp-company">${exp.company}</div>
+            <div class="exp-year">${exp.year}</div>
+            ${detailHTML}
+        </div>
+      `);
+  });
+
+  // Render Achievements
+  data.achievements.sort((a, b) => b.year - a.year);
+  data.achievements.forEach(group => {
+    $('#cvAchievements').append(`
+        <div class="timeline-year ${group.year == 2025 ? 'remove-top' : ''}">${group.year}</div>
+      `);
+    group.list.forEach(item => {
+      $('#cvAchievements').append(`
+          <div class="ach-card">
+              <div class="ach-name">${item.name}</div>
+              <div class="ach-action">${item.action}</div>
+              <div class="ach-benefit">${item.benefit}</div>
+          </div>
+        `);
+    });
+  });
+
+  // Render Education
+  data.education.forEach(edu => {
+    $('#cvEducation').append(`
+        <div class="edu-item">
+            <div class="edu-title">${edu.school}</div>
+            <div class="edu-row">
+                <div class="edu-left">
+                    ${edu.major ? `<div class="edu-sub">${edu.major}</div>` : ''}
+                    <div class="edu-sub"><strong>${edu.year}</strong></div>
+                </div>
+                ${edu.detail ? `<div class="edu-detail">${edu.detail}</div>` : ''}
+            </div>
+        </div>
+      `);
+  });
+}
+</script>
