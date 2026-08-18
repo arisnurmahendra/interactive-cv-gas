@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <base target="_top">
+  <meta charset="utf-8" http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no" />
+  <title>Curriculum Vitae</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <?!= include('views/style'); ?>
+</head>
+
+<body>
+  <!-- Language Switcher Buttons -->
+  <div class="lang-switcher no-print">
+    <div class="btn-group" role="group">
+      <button type="button" class="btn btn-outline-primary btn-sm active" id="btn-id" onclick="switchLang('id')">ID</button>
+      <button type="button" class="btn btn-outline-primary btn-sm" id="btn-en" onclick="switchLang('en')">EN</button>
+    </div>
+    <? 
+      // List email yang diizinkan untuk melihat tombol print (Masked for GitHub)
+      var authorizedEmails = ['admin@example.com', 'your-email@gmail.com'];
+      if (authorizedEmails.indexOf(Session.getActiveUser().getEmail()) !== -1) { 
+    ?>
+        <button type="button" class="btn btn-outline-success btn-sm" id="btn-print" onclick="window.print()">
+          <i class="fa-solid fa-print"></i>
+        </button>
+    <? } ?>
+  </div>
+
+  <div class="cv-container">
+    <!-- Header -->
+    <div class="section-header">
+      <div class="row mb-4">
+        <div class="col-3 text-center">
+          <img id="profilePhoto" src="" alt="Photo" />
+        </div>
+        <div class="col-9 d-flex align-items-center">
+          <div class="text-start">
+            <h1 id="cvName" class="fw-bold m-0"></h1>
+            <p id="cvHeadline" class="text-secondary fs-6 m-0"></p>
+            <i class="fas fa-briefcase me-1"></i><span class="text-center" id="cvPortofolio"></span><br/>
+            <i class="fa-brands fa-linkedin-in me-1"></i><span class="text-center" id="cvLinkedin"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <!-- LEFT COLUMN -->
+      <div class="col-5 left-col pe-4">
+        <div class="section-contact">
+          <div class="section-wrapper">
+            <h2 class="section-title mb-0"> <i class="fa-solid fa-id-card"></i> <span id="lbl-contact">Kontak</span></h2>
+          </div>
+          <p class="mt-1 my-0 hanging-icon"> <i class="fa-solid fa-phone"></i><span id="cvPhone"></span> </p>
+          <p class="py-0 my-0 hanging-icon"> <i class="fa-solid fa-envelope"></i><span id="cvEmail"></span> </p>
+          <p class="mb-2 hanging-icon"> <i class="fa-solid fa-location-dot"></i><span id="cvAddress"></span> </p>
+          <div class="d-flex justify-content-around mt-3 mb-4 qr-wrapper">
+            <div class="text-center">
+              <img id="qrWa" src="https://placehold.co/100x100?text=QR+WA" alt="QR WhatsApp" class="qr-img" />
+              <div class="qr-label"> <i class="fa-brands fa-whatsapp text-success"></i> WhatsApp </div>
+            </div>
+            <div class="text-center">
+              <img id="qrTg" src="https://placehold.co/100x100?text=QR+TG" alt="QR Telegram" class="qr-img" />
+              <div class="qr-label"> <i class="fa-brands fa-telegram text-primary"></i> Telegram </div>
+            </div>
+          </div>
+        </div>
+        <div class="section-education">
+          <div class="section-wrapper">
+            <h2 class="section-title mb-0"> <i class="fa-solid fa-graduation-cap"></i> <span id="lbl-education">Riwayat Pendidikan</span> </h2>
+          </div>
+          <div id="cvEducation" class="mb-3"></div>
+        </div>
+        <div class="section-skills">
+          <div class="section-wrapper">
+            <h2 class="section-title mb-0"> <i class="fa-solid fa-lightbulb"></i> <span id="lbl-skills">Skills</span> </h2>
+          </div>
+          <div id="cvSkills" class="row"></div>
+        </div>
+        <div class="section-applied mt-3 rm-t">
+          <div class="section-wrapper">
+            <h2 class="section-title"> <i class="fa-solid fa-diagram-project"></i> <span id="lbl-applied-skills">Applied Skills</span> </h2>
+          </div>
+          <div id="cvAppliedSkills"></div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN -->
+      <div class="col-7 ps-4">
+        <div class="section-profile">
+          <div class="section-wrapper">
+            <h2 class="section-title mb-0"> <i class="fa-solid fa-user-circle"></i> <span id="lbl-profile">Profil Singkat</span> </h2>
+          </div>
+          <p id="cvSummary" class="small mb-3"></p>
+        </div>
+        <div class="section-experience">
+          <div class="section-wrapper">
+            <h2 class="section-title mb-0"> <i class="fa-solid fa-briefcase"></i> <span id="lbl-experience">Pengalaman Pekerjaan</span> </h2>
+          </div>
+          <div id="cvExperience" class="mb-3"></div>
+        </div>
+        <div class="section-achievement">
+          <div class="section-wrapper">
+            <h2 class="section-title mb-0"> <i class="fa-solid fa-trophy"></i> <span id="lbl-achievements">Prestasi 5 Tahun Terakhir</span> </h2>
+          </div>
+          <div id="cvAchievements" class="timeline-container"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="print-flow" style="display:none;">
+    <div id="print-header"></div>
+    <div id="print-content"></div>
+  </div>
+
+  <?!= include('views/script'); ?>
+</body>
+
+</html>
