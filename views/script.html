@@ -1,0 +1,55 @@
+<script>
+  /**
+ * ===================================================================
+ * Application  : Interactive Curriculum Vitae
+ * Module       : Front-End Controller
+ * Version      : 1.0.0
+ * Build        : 2026.06.14
+ *
+ * Author       : Aris Nur Mahendra
+ * Position     : Software Engineer
+ * Organization : Internal Portfolio Project
+ *
+ * Technologies :
+ *   - Google Apps Script
+ *   - HTML5
+ *   - CSS3
+ *   - JavaScript ES6+
+ *   - Bootstrap 5
+ *   - jQuery 3.7
+ *   - Font Awesome 6
+ *
+ * Change Log
+ * -------------------------------------------------------------------
+ * v0.9.0 (14-Jun-2026)
+ * - Initial Release
+ * v1.0.0 (14-Jun-2026)
+ * - Refactored: Split Script.html into modular components
+ * - Security: Anonymized personal data with dummy text
+ * - Cleaned up initialization logic
+ * 
+ * Notes
+ * -------------------------------------------------------------------
+ * This source code is intended for portfolio and professional
+ * presentation purposes. Unauthorized redistribution or modification
+ * without permission is discouraged.
+ * ===================================================================
+ */
+<!-- Load Modular Scripts -->
+<?!= include('views/language.js'); ?>
+<?!= include('views/render.js'); ?>
+<?!= include('views/print.js'); ?>
+
+<script>
+/* ================================
+     INITIALIZATION
+=================================*/
+$(document).ready(function () {
+  // Initialize CV Rendering
+  if (typeof renderCV === 'function') {
+    renderCV();
+  } else {
+    console.error('renderCV function not found. Check render.js inclusion.');
+  }
+});
+</script>
